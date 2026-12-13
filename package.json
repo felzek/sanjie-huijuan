@@ -1,0 +1,16 @@
+{
+  "name": "sanjie-huijuan",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "check": "node --test tests/*.test.mjs",
+    "test": "playwright test",
+    "bundle": "node tools/offline.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2"
+  }
+}
