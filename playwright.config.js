@@ -10,5 +10,5 @@ export default defineConfig({
     channel:process.env.CHROME_CHANNEL||'chrome',
     viewport:{width:1280,height:720},screenshot:'only-on-failure'
   },
-  webServer:process.env.PLAY_URL?undefined:{command:'node tools/serve.mjs',env:{PORT:'4195'},url:local}
+  webServer:process.env.PLAY_URL?undefined:{command:'npm start',env:{PORT:'4195'},url:local}
 })

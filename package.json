@@ -1,13 +1,14 @@
 {
   "name": "sanjie-huijuan",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "scripts": {
-    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "start": "npm run build && node tools/serve.mjs",
     "check": "node --test tests/*.test.mjs",
     "test": "playwright test",
-    "bundle": "node tools/offline.mjs"
+    "bundle": "node tools/build.mjs --offline"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

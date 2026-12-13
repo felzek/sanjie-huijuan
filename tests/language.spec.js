@@ -111,3 +111,18 @@ test('Touch language controls and English layouts fit compact screens',async({br
     expect(errors).toEqual([])
   }finally{await page.close()}
 })
+
+test('A saved play link launches even when standalone translation modules are unavailable',async({page})=>{
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.route('**/src/english.js*',route=>route.fulfill({contentType:'text/javascript',body:'export {}'}))
+  await page.goto('./?v=1.1.0')
+  expect(errors).toEqual([])
+  await expect(page.locator('h1')).toContainText('孙悟空')
+  await button(page,'English').click()
+  await expect(page.locator('h1')).toContainText('Sun Wukong')
+  await button(page,'Enter battle').click()
+  await expect(page.locator('#fight')).toBeVisible()
+  await expect(page.locator('#score')).toHaveText(/^[1-9]\d*$/,{timeout:10000})
+  expect(errors).toEqual([])
+})

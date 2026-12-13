@@ -46,7 +46,7 @@ Select **English** in the top menu to switch from Simplified Chinese. Select **�
 
 ## 本地开发
 
-这是一个独立的静态单人游戏。网页使用原生 JavaScript 模块、Canvas 2D 和 Web Audio，无需登录或后端。GitHub Pages 直接发布 main 分支的根目录。开发与测试使用 Node.js 22、npm 和 Chrome。
+这是一个独立的静态单人游戏。源代码使用原生 JavaScript 模块、Canvas 2D 和 Web Audio，无需登录或后端。GitHub Pages 直接发布 main 分支的根目录。开发与测试使用 Node.js 22、npm 和 Chrome。
 
 ```sh
 npm ci
@@ -56,11 +56,13 @@ npm start
 在浏览器中打开 [本地游戏](http://127.0.0.1:4186/sanjie-huijuan/)。其他命令可在新终端执行。
 
 ```sh
+npm run build
 npm run check
 npm test
 npm run bundle
 ```
 
+- `npm run build` 把 `tools/page.html`、`style.css` 和 `src/` 下的游戏代码与中英文内容合成根目录的 `index.html`。美术与字体仍从 `art/` 加载。修改后请重新构建并一并提交 `index.html`。本地启动服务器时会自动构建。
 - `npm run check` 用固定随机种子验证战斗、奇遇和存档。
 - `npm test` 用 Playwright 启动独立测试服务器并运行浏览器测试。设置 `PLAY_URL` 可对已发布版本测试，请保留网址末尾的斜线。
 - `npm run bundle` 产生可直接打开的 `dist/index.html`，内含全部美术、脚本与字体。
