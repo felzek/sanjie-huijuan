@@ -15,28 +15,29 @@
 <main id="home">
   <div id="scene" aria-hidden="true"><div id="painting"></div><div class="wash"></div><div id="motes"></div></div>
   <header>
-    <div id="logo"><i data-icon="山"></i>三界绘卷</div>
-    <nav aria-label="游历菜单">
-      <button data-action="train" id="funds" title="灵玉"><i data-icon="玉"></i><span id="money">0</span></button>
-      <button data-action="train"><i data-icon="庙"></i>修行</button>
-      <button data-action="journal"><i data-icon="书"></i>游记</button>
-      <button data-action="guide" title="玩法" aria-label="玩法"><i data-icon="问"></i></button>
-      <button data-action="settings" title="设置" aria-label="设置"><i data-icon="设"></i></button>
+    <div id="logo"><i data-icon="山"></i><span data-label="brand">三界绘卷</span></div>
+    <nav data-aria="menu" aria-label="游历菜单">
+      <button data-action="train" id="funds" title="灵玉" data-title="jade"><i data-icon="玉"></i><span id="money">0</span></button>
+      <button data-action="train" data-aria="training" data-title="training"><i data-icon="庙"></i><span data-label="training">修行</span></button>
+      <button data-action="journal" data-aria="journal" data-title="journal"><i data-icon="书"></i><span data-label="journal">游记</span></button>
+      <button id="language" data-action="language" lang="en"><i data-icon="globe"></i><span>English</span></button>
+      <button data-action="guide" data-aria="guide" data-title="guide" title="玩法" aria-label="玩法"><i data-icon="问"></i></button>
+      <button data-action="settings" data-aria="settings" data-title="settings" title="设置" aria-label="设置"><i data-icon="设"></i></button>
     </nav>
   </header>
-  <section id="profile" aria-label="人物介绍"></section>
+  <section id="profile" aria-label="人物介绍" data-aria="profile"></section>
   <footer>
-    <section id="team" aria-label="选择人物">
-      <div class="ruling"><span>择一仙家</span><b></b><button data-action="friends">结缘录 <i data-icon="右"></i></button></div>
+    <section id="team" aria-label="选择人物" data-aria="roster">
+      <div class="ruling"><span data-label="chooseHero">择一仙家</span><b></b><button data-action="friends"><span data-label="friends">结缘录</span> <i data-icon="右"></i></button></div>
       <div id="roster"></div>
     </section>
-    <section id="start" aria-label="出战">
+    <section id="start" aria-label="出战" data-aria="start">
       <button id="location" data-action="world"></button>
       <button class="red" id="go" data-action="go"></button>
     </section>
   </footer>
 </main>
-<section id="fight" hidden aria-label="降妖">
+<section id="fight" hidden aria-label="降妖" data-aria="fight">
   <canvas id="field"></canvas>
   <div id="hud">
     <div class="status">
@@ -49,20 +50,20 @@
     <div id="clock"><strong id="time">00:00</strong><span id="goal"></span>
       <div class="bar boss" hidden><b></b></div>
     </div>
-    <div class="score"><i data-icon="刃"></i><span id="score">0</span><button data-action="pause" aria-label="暂停"><i data-icon="停"></i></button></div>
+    <div class="score"><i data-icon="刃"></i><span id="score">0</span><button data-action="pause" aria-label="暂停" data-aria="pause"><i data-icon="停"></i></button></div>
     <div id="build"></div>
     <div id="notice" role="status"></div>
     <div id="control"><span id="hint"></span></div>
     <div id="powers">
-      <button id="dash" aria-label="身法"><i data-icon="风"></i><b></b><span>身法<kbd>空格</kbd></span></button>
-      <button id="ult" aria-label="神通"><i></i><b></b><span>神通<kbd>E</kbd></span></button>
+      <button id="dash" aria-label="身法" data-aria="dash"><i data-icon="风"></i><b></b><span><strong data-label="dash">身法</strong><kbd data-label="space">空格</kbd></span></button>
+      <button id="ult" aria-label="神通" data-aria="ult"><i></i><b></b><span><strong data-label="ult">神通</strong><kbd>E</kbd></span></button>
     </div>
     <div id="stick" hidden><b></b></div>
   </div>
 </section>
 <dialog aria-labelledby="heading" id="paper"></dialog>
 <div id="toast" role="status"></div>
-<noscript>请开启浏览器的 JavaScript 来游玩《三界绘卷》。</noscript>
+<noscript>请开启浏览器的 JavaScript 来游玩《三界绘卷》。 Please enable JavaScript to play Scrolls of the Three Realms.</noscript>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

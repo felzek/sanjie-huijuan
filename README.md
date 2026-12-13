@@ -1,6 +1,12 @@
-# 三界绘卷
+# 三界绘卷 · Scrolls of the Three Realms
 
 [**在线游玩**](https://felzek.github.io/sanjie-huijuan/) · [下载离线版](https://github.com/felzek/sanjie-huijuan/releases/latest)
+
+**English / 简体中文**　[Play online](https://felzek.github.io/sanjie-huijuan/) · [Offline download](https://github.com/felzek/sanjie-huijuan/releases/latest)
+
+Select **English** in the top menu to switch from Simplified Chinese. Select **中文** to switch back. During a run, pause and open **Settings → Language**. Your language, hero unlocks and upgrades are saved together in this browser.
+
+选择主界面右上方的 **English** 或 **中文** 即可切换语言。战斗中可暂停后打开「设置 → 语言」。切换不会重置战斗或存档。
 
 一局里，让孙悟空御飞剑、哪吒使金刚琢、吕洞宾放三昧真火。三部古典小说的仙家和法宝共用一张战场，出招靠角色，走位和搭配交给你。
 
@@ -59,7 +65,7 @@ npm run bundle
 - `npm test` 用 Playwright 启动独立测试服务器并运行浏览器测试。设置 `PLAY_URL` 可对已发布版本测试，请保留网址末尾的斜线。
 - `npm run bundle` 产生可直接打开的 `dist/index.html`，内含全部美术、脚本与字体。
 
-`src/book.js` 管理中文文本和法宝组合。`src/run.js` 和 `src/spells.js` 以固定步长模拟战斗。`src/puppet.js`、`src/paint.js` 与 `src/music.js` 负责角色动作、特效和合成配乐。
+`src/book.js` 管理中文角色、书卷与法宝组合，`src/english.js` 提供对应的英文内容。`src/language.js` 管理双语界面和战斗提示。`src/run.js` 和 `src/spells.js` 以固定步长模拟战斗。`src/puppet.js`、`src/paint.js` 与 `src/music.js` 负责角色动作、特效和合成配乐。
 
 ## 美术与字体
 

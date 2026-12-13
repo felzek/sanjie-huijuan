@@ -289,3 +289,132 @@ kbd{font:600 13px/1.3 system-ui;border-radius:3px;border:1px solid currentColor;
 @media(pointer:coarse){#powers kbd{display:none}}
 body.calm *{animation:none!important;transition:none!important}
 body.calm #motes{display:none}
+
+/* Language controls */
+#language{gap:.35em;color:#fff1cd}
+#language i{width:1.18em;height:1.18em}
+#language:lang(zh-Hans){font-family:'PingFang SC','Microsoft YaHei',sans-serif}
+.language-row [role=group]{display:flex;flex:0 0 auto;border:1px solid var(--frame)}
+.language-row button{min-height:38px;padding:0 .9em;color:#593f24}
+.language-row [aria-pressed=true]{background:var(--red);color:#fff3d6}
+.language-row [lang=zh-Hans]{font-family:'PingFang SC','Microsoft YaHei',sans-serif}
+
+/* English lettering and line lengths */
+html:lang(en){--serif:Georgia,'Times New Roman',serif;--hand:var(--serif)}
+html:lang(en) body{font-family:system-ui,sans-serif}
+html:lang(en) #logo{font-size:clamp(20px,2vw,44px);font-weight:700;letter-spacing:-.045em;gap:.36em}
+html:lang(en) #logo i{width:1.6em;height:1.6em}
+html:lang(en) #logo small{display:block;font:700 .4em/1.3 system-ui;letter-spacing:.29em;text-transform:uppercase;color:#8e2e1f;margin-left:.15em}
+html:lang(en) .origin{letter-spacing:.025em;gap:.65em;font-size:.87em}
+html:lang(en) .origin:before{width:1.8em}
+html:lang(en) #profile h1{font-size:min(5.55vw,9.4vh);font-weight:bold;letter-spacing:-.065em;transform:none;flex-direction:column;align-items:start;line-height:1.03;margin:.23em 0 .25em -.035em}
+html:lang(en) #profile h1.long{font-size:min(4.1vw,7.8vh)}
+html:lang(en) #profile .stamp{writing-mode:horizontal-tb;font:650 clamp(11px,1vw,23px)/1.22 system-ui;text-transform:uppercase;letter-spacing:.11em;margin:.94em 0 0 .4em;padding:.27em .68em;transform:none;box-shadow:0 0 0 1px #ffebc3,0 0 0 2px var(--red)}
+html:lang(en) #profile p{font:italic 1em/1.45 var(--serif);max-width:min(17em,28vw);margin:.8em 0 1.45em}
+html:lang(en) #skills{gap:.28em;margin-left:-.5em;text-shadow:0 1px 5px #fff4de}
+html:lang(en) #skills button{text-shadow:inherit}
+html:lang(en) #skills button{width:min(7.55em,9.4vw);min-width:0;text-wrap:balance;line-height:1.12}
+html:lang(en) .ruling{letter-spacing:.04em}
+html:lang(en) .ruling span{font:600 1em system-ui}
+html:lang(en) .kicker{font:600 13px/1.4 system-ui;letter-spacing:.12em;text-transform:uppercase;padding:0 22px}
+html:lang(en) .kicker:before,html:lang(en) .kicker:after{display:none}
+html:lang(en) #location{padding:0 3%}
+html:lang(en) #location strong{font-size:clamp(15px,1.53vw,38px);font-weight:bold;line-height:1.12;letter-spacing:-.035em}
+html:lang(en) #location small{letter-spacing:.026em;font-size:clamp(11px,.97vw,22px);font-weight:600;margin-bottom:.25em}
+html:lang(en) #location:after{background:linear-gradient(90deg,#1b0d08e8,#27150755)}
+html:lang(en) .red{font-size:19px;font-weight:bold;letter-spacing:0}
+html:lang(en) #go{font-size:min(1.85vw,3.6vh);font-weight:700;letter-spacing:-.02em}
+html:lang(en) h2{font-size:32px;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+html:lang(en) .realm{font-size:13px}
+html:lang(en) .realm strong{font-size:23px;line-height:1.1;font-weight:600}
+html:lang(en) .realm small{font-size:13px}
+html:lang(en) .card strong{font-size:23px;font-weight:bold;line-height:1.08}
+html:lang(en) .card small{font-size:12px}
+html:lang(en) .card p{line-height:1.5}
+html:lang(en) #heroName{font-size:20px;font-weight:bold;letter-spacing:-.025em}
+html:lang(en) #lvl{font:600 14px system-ui}
+html:lang(en) #notice{max-width:92vw;white-space:normal;text-align:center;text-wrap:balance;font-size:clamp(19px,2.35vw,40px);font-weight:bold;line-height:1.1}
+html:lang(en) #control{font-size:14px;max-width:50%;white-space:normal}
+html:lang(en) #powers span{font-size:13px}
+@media(max-width:1024px){
+  nav{gap:1.1em}
+  html:lang(en) #skills button{font-size:12px}
+  html:lang(en) #location strong{font-size:1.6vw}
+}
+@media(max-width:860px){
+  nav button[data-action=train]:not(#funds) span,nav [data-action=journal] span{display:none}
+  nav button[data-action=train]:not(#funds) i,nav [data-action=journal] i{display:inline-block}
+  html:lang(en) #location svg{width:1em}
+  html:lang(en) #location small{margin-bottom:.12em}
+  html:lang(en) .realm strong{font-size:19px}
+}
+@media(orientation:portrait),(max-width:740px) and (min-height:520px){
+  html:lang(en) #logo{font-size:clamp(16px,4.2vw,34px)}
+  html:lang(en) #profile h1,html:lang(en) #profile h1.long{align-items:center;margin:.15em 0 0;font-size:min(9.6vw,5.35vh)}
+  html:lang(en) #profile h1.long{font-size:min(8.8vw,5.2vh)}
+  html:lang(en) #profile .stamp{font-size:clamp(9px,1.21vh,14px);margin:.65em 0 0;letter-spacing:.08em}
+  html:lang(en) #profile .origin{font-size:clamp(12px,3.43vw,20px)}
+  html:lang(en) #profile .origin:before,html:lang(en) #profile .origin:after{display:none}
+  html:lang(en) #skills{gap:2vw;margin:1em 0 0}
+  html:lang(en) #skills button{width:27vw;max-width:9em;font-size:clamp(12px,3.5vw,19px);gap:.4em}
+  html:lang(en) #location strong{font-size:clamp(14px,4vw,25px)}
+  html:lang(en) #location small{font-size:clamp(10px,2.54vw,17px)}
+  html:lang(en) #go{font-size:clamp(16px,4.7vw,29px)}
+  html:lang(en) #control{max-width:88%}
+}
+@media(max-width:630px){
+  nav{gap:.95em}
+  #funds{display:none}
+  html:lang(en) h2{font-size:25px;margin:7px 0 14px}
+  html:lang(en) .kicker{font-size:11px;letter-spacing:.04em}
+  html:lang(en) .card{grid-template-columns:52px 1fr}
+  html:lang(en) .card .seal{grid-row:1/4}
+  html:lang(en) .card strong{font-size:18px;grid-column:2;grid-row:2}
+  html:lang(en) .card small{grid-column:2;grid-row:1;font-size:11px}
+  html:lang(en) .card p{grid-column:2;grid-row:3;font-size:13px}
+  html:lang(en) .row strong{font-size:16px}
+  html:lang(en) .row p{font-size:13px}
+  html:lang(en) .actions{gap:8px}
+  html:lang(en) .outlined{font-size:14px;padding:9px}
+  html:lang(en) .red{font-size:16px}
+  html:lang(en) #heroName{font-size:13px}
+  html:lang(en) #lvl{font-size:11px}
+  html:lang(en) #powers kbd{display:none}
+  html:lang(en) #notice{font-size:18px;width:88%}
+}
+@media(max-width:470px){
+  nav{gap:.72em;padding:4px .46em;font-size:clamp(13px,3.6vw,15px)}
+  #language{font-size:.93em}
+  #language i{display:none}
+  #logo{font-size:6.1vw}
+  html:lang(en) #logo{font-size:4.16vw}
+  html:lang(en) #logo small{letter-spacing:.18em}
+  html:lang(en) #profile{bottom:calc(var(--dock) + 3.55vh)}
+}
+@media(max-width:365px){
+  nav{gap:.62em;font-size:12.5px}
+  #logo{font-size:5.82vw}
+  html:lang(en) #profile .origin{font-size:11px}
+  html:lang(en) #go{font-size:4.48vw}
+  html:lang(en) #avatar{display:none}
+  html:lang(en) #heroName{font-size:13px}
+  html:lang(en) #lvl{font-size:10px}
+  html:lang(en) #build{top:calc(max(16px,env(safe-area-inset-top)) + 57px)}
+  html:lang(en) #skills{margin-top:.7em}
+  html:lang(en) #location svg{display:none}
+  html:lang(en) .language-row button{padding:0 .63em}
+}
+@media(orientation:landscape) and (max-height:570px){
+  html:lang(en) #profile .stamp{font-size:2.58vh}
+  html:lang(en) #profile h1{font-size:min(5.3vw,9vh)}
+  html:lang(en) #skills{margin-top:3vh}
+  html:lang(en) #skills button{font-size:2.88vh}
+  html:lang(en) #heroName{font-size:14px}
+  html:lang(en) #powers span{font-size:11px}
+  html:lang(en) #powers kbd{font-size:10px;margin-left:4px}
+  html:lang(en) #powers{gap:2.1em}
+  html:lang(en) #location small{font-size:2.48vh}
+  html:lang(en) .card strong{font-size:17px}
+  html:lang(en) .card small{font-size:11px}
+  html:lang(en) h2{font-size:21px;margin-bottom:8px}
+}

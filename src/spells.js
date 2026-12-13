@@ -1,4 +1,4 @@
-import {heroes,paired,pairs} from './book.js'
+import {paired,pairs} from './book.js'
 import {tau,aim,along,distance} from './run.js'
 
 const bolt=(g,angle,type,damage,color,width=13,speed=560,life=.83,pierce=20,origin=g.p)=>{
@@ -18,7 +18,7 @@ export function ultimate(g){
   g.energy=0;g.invincible=1.1;g.flash=.52;g.sound('ult')
   const {p,hero,color}=g
   g.power=hero===0?8:1.2
-  g.announcements.unshift({text:heroes[hero].skills[2][0],left:1.25})
+  g.announcements.unshift({kind:'ultimate',id:hero,left:1.25})
   g.emit('seal',p.x,p.y,1.05,{r:244,color})
   if(hero===0)g.pulse(p.x,p.y,310,225,color,76,'sweep')
   if(hero===1)repeat(g,6,.17,i=>{

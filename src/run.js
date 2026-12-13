@@ -1,4 +1,4 @@
-import {arts,heroes,maps,paired,partner} from './book.js'
+import {arts,heroes,pairs,paired,partner} from './book.js'
 import {cast,advanceSpells,ultimate} from './spells.js'
 
 export const edge=545, tau=2*Math.PI
@@ -28,7 +28,7 @@ export class Run {
     this.invincible=1;this.power=0;this.energy=40;this.wound=0;this.flash=0
     this.timers=Array(9).fill(0);this.cool=0;this.queue=[];this.announcements=[]
     this.hp=Math.min(this.max,this.hp+this.max*.5)
-    this.notice(maps[map].name+' · '+maps[map].source,2)
+    this.notice('map',map,2)
     for(let i=0;i<8;i++)this.spawn(0,tau*i/8-.2,154+(i%3)*82)
   }
   get need(){return 4+this.level*2}
@@ -36,7 +36,7 @@ export class Run {
   get boss(){return this.enemies.find(e=>e.boss&&!e.dead)}
   get color(){return heroes[this.hero].color}
   get goal(){return [30,60,90][this.wave]??90}
-  notice(text,duration=1.7){this.announcements.push({text,left:duration})}
+  notice(kind,id,duration=1.7){this.announcements.push({kind,id,left:duration})}
   emit(type,x,y,life,props={}){this.fx.push({type,x,y,life,left:life,color:this.color,...props})}
   sound(name){this.onSound?.(name)}
   strongest(){
@@ -169,7 +169,7 @@ export class Run {
     if(this.phase==='event'&&(index===0||index===1)){
       this.vow=index===0
       if(!this.vow){this.heal(45);this.earned+=6}
-      else this.notice(maps[this.map].vow+' · 击败'+maps[this.map].boss,2.5)
+      else this.notice('vow',this.map,2.5)
     }else if(this.phase==='level'){
       if(index===3&&this.rolls>0){this.rolls--;this.roll();return}
       const id=this.options[index]
@@ -177,7 +177,7 @@ export class Run {
       this.rank[id]++
       if(id===9){this.max+=22;this.heal(38)}
       const pair=partner(id)
-      if(this.rank[id]===1&&paired(this.rank,pair))this.notice('合鸣 · '+pair[2],2.5)
+      if(this.rank[id]===1&&paired(this.rank,pair))this.notice('pair',pairs.indexOf(pair),2.5)
     }else return
     this.phase='fight';this.invincible=Math.max(this.invincible,.6)
   }
@@ -215,7 +215,7 @@ function waves(g,dt){
     const boss=g.wave===2
     g.spawn(boss?2:1,g.random()*tau,boss?310:290,!boss)
     g.wave++
-    g.notice(boss?maps[g.map].boss+' · 现身':'精英出没 · '+maps[g.map].foes[1])
+    g.notice(boss?'boss':'elite',g.map)
     if(g.wave===1){g.phase='event';return}
   }
   g.nextSpawn-=dt

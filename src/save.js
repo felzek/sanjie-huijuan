@@ -8,6 +8,7 @@ export function read(data) {
   const results=Array.isArray(a.results)?a.results.filter(r=>r&&valid(r.hero,5)&&valid(r.map,2)&&
     valid(r.kills)&&valid(r.seconds)&&valid(r.jade)&&valid(r.clears,3)&&typeof r.chain==='boolean'&&typeof r.win==='boolean').slice(0,16):[]
   return {
+    lang:a.lang==='en'?'en':'zh',
     hero:int(a.hero,5), map:int(a.map,2), jade:int(a.jade), friends:int(a.friends,7), clears:int(a.clears,7),
     chain:a.chain===true, roots:Array.from({length:4},(_,i)=>int(a.roots?.[i],5)), results,
     sound:a.sound!==false,music:a.music!==false,numbers:a.numbers!==false,motion:a.motion!==false

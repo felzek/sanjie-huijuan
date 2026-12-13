@@ -1,4 +1,5 @@
-import {heroes,arts,maps,time,face,url} from './book.js'
+import {heroes,arts,time,face,url} from './book.js'
+import {announcement,catalog} from './language.js'
 import {seal,icon} from './icons.js'
 import {frame} from './paint.js'
 const $=s=>document.querySelector(s)
@@ -75,7 +76,6 @@ export class Battle{
   start(run){
     this.run=run
     run.onSound=name=>this.audio.cue(name)
-    $('#heroName').textContent=heroes[run.hero].name
     $('#avatar').style.backgroundImage=`url("${url(face(run.hero))}")`
     $('#ult i').innerHTML=icon(heroes[run.hero].skills[2][1])
     this.audio.cue('level')
@@ -109,10 +109,13 @@ export class Battle{
     this.request=requestAnimationFrame(t=>this.loop(t))
   }
   hud(g){
+    const book=catalog(this.settings.lang)
+    const {maps,t}=book
+    label('#heroName',book.heroes[g.hero].name)
     label('#health',Math.ceil(g.hp)+' / '+g.max)
-    label('#lvl','境界 '+g.level);label('#time',time(g.elapsed));label('#score',g.kills)
+    label('#lvl',t.lv+' '+g.level);label('#time',time(g.elapsed));label('#score',g.kills)
     const boss=g.boss
-    label('#goal',boss?maps[g.map].boss+(boss.ward>0?' · 护体':''):(g.wave===2?'首领':'精英')+' · '+Math.ceil(g.goal-g.t)+' 秒')
+    label('#goal',boss?maps[g.map].boss+(boss.ward>0?' · '+t.ward:''):(g.wave===2?t.boss:t.elite)+' · '+t.countdown(Math.ceil(g.goal-g.t)))
     $('.boss').hidden=!boss
     if(boss)bar('.boss',boss.hp/boss.max)
     bar('.health',g.hp/g.max);bar('.xp',g.xp/g.need)
@@ -120,8 +123,8 @@ export class Battle{
     label('#ult b',g.energy<100?Math.floor(g.energy)+'%':'')
     $('#ult').style.setProperty('--energy',Math.floor(g.energy)+'%')
     $('#ult').classList.toggle('ready',g.energy>=100)
-    label('#notice',g.announcements[0]?.text||'')
-    label('#hint',g.elapsed<7&&!g.p.step?(matchMedia('(pointer:coarse)').matches?'拖动屏幕移动，靠近青色灵光升级':'WASD 或方向键移动，拾取青色灵光升级'):'')
+    label('#notice',announcement(book,g.announcements[0]))
+    label('#hint',g.elapsed<7&&!g.p.step?(matchMedia('(pointer:coarse)').matches?t.touch:t.keyboard):'')
     const k=g.rank.slice(0,6).join('')
     if(this.buildKey!==k){
       $('#build').innerHTML=arts.slice(0,6).map((a,i)=>g.rank[i]?seal(a[1]).replace('</span>',`<b>${g.rank[i]}</b></span>`):'').join('')
